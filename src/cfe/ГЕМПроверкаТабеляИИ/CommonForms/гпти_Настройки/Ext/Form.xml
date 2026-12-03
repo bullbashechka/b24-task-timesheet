@@ -1,0 +1,257 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.16">
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Настройки "ГЕМ. Проверка табеля с ИИ"</v8:content>
+		</v8:item>
+	</Title>
+	<AutoTitle>false</AutoTitle>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+		<ChildItems>
+			<Button name="КнопкаЗаписатьИЗакрыть" id="1">
+				<Type>CommandBarButton</Type>
+				<DefaultButton>true</DefaultButton>
+				<CommandName>Form.Command.ЗаписатьИЗакрыть</CommandName>
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Записать и закрыть</v8:content>
+					</v8:item>
+				</Title>
+				<ExtendedTooltip name="КнопкаЗаписатьИЗакрытьРасширеннаяПодсказка" id="2"/>
+			</Button>
+			<Button name="КнопкаЗакрыть" id="3">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.StandardCommand.Close</CommandName>
+				<ExtendedTooltip name="КнопкаЗакрытьРасширеннаяПодсказка" id="4"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+		<Event name="BeforeClose">ПередЗакрытием</Event>
+	</Events>
+	<ChildItems>
+		<LabelDecoration name="НадписьКопииБазы" id="5">
+			<Visible>false</Visible>
+			<Title formatted="false">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>База похожа на копию: работа с внешними ресурсами заблокирована, отчёт не обращается к ИИ</v8:content>
+				</v8:item>
+			</Title>
+			<ContextMenu name="НадписьКопииБазыКонтекстноеМеню" id="6"/>
+			<ExtendedTooltip name="НадписьКопииБазыРасширеннаяПодсказка" id="7"/>
+		</LabelDecoration>
+		<InputField name="НовыйКлючOpenAI" id="8">
+			<DataPath>НовыйКлючOpenAI</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Ключ OpenAI</v8:content>
+				</v8:item>
+			</Title>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<PasswordMode>true</PasswordMode>
+			<ChoiceHistoryOnInput>DontUse</ChoiceHistoryOnInput>
+			<ContextMenu name="НовыйКлючOpenAIКонтекстноеМеню" id="9"/>
+			<ExtendedTooltip name="НовыйКлючOpenAIРасширеннаяПодсказка" id="10"/>
+			<Events>
+				<Event name="OnChange">НовыйКлючOpenAIПриИзменении</Event>
+			</Events>
+		</InputField>
+		<UsualGroup name="ГруппаСохранённыйКлюч" id="11">
+			<Representation>None</Representation>
+			<ExtendedTooltip name="ГруппаСохранённыйКлючРасширеннаяПодсказка" id="12"/>
+			<ChildItems>
+				<LabelDecoration name="НадписьСохранённогоКлюча" id="13">
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Не указан</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="НадписьСохранённогоКлючаКонтекстноеМеню" id="14"/>
+					<ExtendedTooltip name="НадписьСохранённогоКлючаРасширеннаяПодсказка" id="15"/>
+				</LabelDecoration>
+				<Button name="КнопкаУдалитьКлюч" id="16">
+					<Type>Hyperlink</Type>
+					<CommandName>Form.Command.УдалитьКлючКоманда</CommandName>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Удалить ключ</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="КнопкаУдалитьКлючРасширеннаяПодсказка" id="17"/>
+				</Button>
+				<Button name="КнопкаПроверитьИИ" id="18">
+					<Type>Hyperlink</Type>
+					<CommandName>Form.Command.ПроверитьИИ</CommandName>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Проверить ИИ</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="КнопкаПроверитьИИРасширеннаяПодсказка" id="19"/>
+				</Button>
+			</ChildItems>
+		</UsualGroup>
+		<LabelDecoration name="НадписьРезультатаПроверкиИИ" id="20">
+			<Visible>false</Visible>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<Title formatted="false">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Результат проверки ИИ</v8:content>
+				</v8:item>
+			</Title>
+			<ContextMenu name="НадписьРезультатаПроверкиИИКонтекстноеМеню" id="21"/>
+			<ExtendedTooltip name="НадписьРезультатаПроверкиИИРасширеннаяПодсказка" id="22"/>
+		</LabelDecoration>
+		<LabelDecoration name="ПодсказкаКлюча" id="23">
+			<Title formatted="false">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создайте ключ API в личном кабинете OpenAI и вставьте его</v8:content>
+				</v8:item>
+			</Title>
+			<ContextMenu name="ПодсказкаКлючаКонтекстноеМеню" id="24"/>
+			<ExtendedTooltip name="ПодсказкаКлючаРасширеннаяПодсказка" id="25"/>
+		</LabelDecoration>
+		<InputField name="МодельИИ" id="26">
+			<DataPath>МодельИИ</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Модель</v8:content>
+				</v8:item>
+			</Title>
+			<ContextMenu name="МодельИИКонтекстноеМеню" id="27"/>
+			<ExtendedTooltip name="МодельИИРасширеннаяПодсказка" id="28"/>
+			<Events>
+				<Event name="OnChange">МодельИИПриИзменении</Event>
+			</Events>
+		</InputField>
+		<InputField name="УказанияДляИИ" id="29">
+			<DataPath>УказанияДляИИ</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дополнительные указания для ИИ</v8:content>
+				</v8:item>
+			</Title>
+			<TitleLocation>Top</TitleLocation>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<Height>6</Height>
+			<MultiLine>true</MultiLine>
+			<ContextMenu name="УказанияДляИИКонтекстноеМеню" id="30"/>
+			<ExtendedTooltip name="УказанияДляИИРасширеннаяПодсказка" id="31"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="НовыйКлючOpenAI" id="32">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Новый ключ open AI</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="УдалитьКлюч" id="33">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Удалить ключ</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ПредставлениеКлюча" id="34">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Представление ключа</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="МодельИИ" id="35">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Модель ИИ</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>100</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="УказанияДляИИ" id="36">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Указания для ИИ</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ЗаписатьИЗакрыть" id="37">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Записать и закрыть</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ЗаписатьИЗакрыть</Action>
+		</Command>
+		<Command name="УдалитьКлючКоманда" id="38">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Удалить ключ</v8:content>
+				</v8:item>
+			</Title>
+			<Action>УдалитьКлючКоманда</Action>
+		</Command>
+		<Command name="ПроверитьИИ" id="39">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Проверить ИИ</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ПроверитьИИ</Action>
+		</Command>
+	</Commands>
+</Form>

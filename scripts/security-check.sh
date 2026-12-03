@@ -13,15 +13,28 @@
 #   5. the test extension and tools/ui-check read the safe storage only in the known places;
 #   6. the task chat is only read (Ф15): the only `im.*` method named in the product is im.dialog.messages.get, and only
 #      the REST client (its allowed list), the comments reader б24т_КомментарииЗадачи and the connection check
-#      (б24т_Настройки) name it; forms never call б24т_КомментарииЗадачи (it talks to Bitrix24).
+#      (б24т_Настройки) name it; forms never call б24т_КомментарииЗадачи (it talks to Bitrix24);
+#   7. the report «ГЕМ. Проверка табеля с ИИ» (ГЕМПроверкаТабеляИИ, the «отчёт:» rules): the same rules for its OpenAI
+#      key and transport.
+# A missing extension directory fails the check (a moved or renamed extension must not pass as clean). The directories
+# can be overridden with PRODUCT_DIR, TESTS_DIR, GEM_DIR and GEM_TESTS_DIR.
 # Comment lines (//) are ignored. Patterns avoid Cyrillic ranges: the BSD grep of macOS compares bytes in them. Usage: scripts/security-check.sh. Exit codes: 0 clean, 1 a rule is broken.
 
 set -u
 cd "$(dirname "$0")/.." || exit 2
 
-PRODUCT=src/cfe/Б24ТабельИзЗадачи
-TESTS=src/cfe/Б24ТабельИзЗадачиТесты
+PRODUCT="${PRODUCT_DIR:-src/cfe/Б24ТабельИзЗадачи}"
+TESTS="${TESTS_DIR:-src/cfe/Б24ТабельИзЗадачиТесты}"
+GEM="${GEM_DIR:-src/cfe/ГЕМПроверкаТабеляИИ}"
+GEM_TESTS="${GEM_TESTS_DIR:-src/cfe/ГЕМПроверкаТабеляИИТесты}"
 FAILED=0
+
+for DIR in "$PRODUCT" "$TESTS" "$GEM" "$GEM_TESTS"; do
+  if [ ! -d "$DIR" ]; then
+    echo "НЕ ПРОЙДЕНО: нет каталога $DIR"
+    FAILED=1
+  fi
+done
 
 # hits <regex> <dir…>: «file:line» of non-comment code lines that match
 hits() {
@@ -134,6 +147,53 @@ fi
 only "в тестах и tools/ui-check хранилище читают только известные модули" \
   'БезопасногоХранилища' \
   '/CommonModules/(б24тТест_Настройки|б24тТест_Доступ|б24тТест_ПроверкаУтечки)/' "$TESTS" tools/ui-check/src
+
+# ---- The report «ГЕМ. Проверка табеля с ИИ» (extension ГЕМПроверкаТабеляИИ, stage 24, Ф24): the same rules for the
+# OpenAI key. The transport is the only place with the connection, the host and the header; the safe storage is read by
+# гпти_Настройки and гпти_OpenAI and written only by гпти_Настройки; forms never call гпти_OpenAI, only the settings
+# form calls гпти_Настройки directly; the OpenAI request is made by the settings check and the batch check only.
+only "отчёт: HTTPS-соединение создаёт только гпти_ТранспортOpenAI" \
+  'HTTPСоединение|ЗащищенноеСоединение|ЗащищённоеСоединение|HTTPЗапрос' \
+  '/CommonModules/гпти_ТранспортOpenAI/' "$GEM"
+
+only "отчёт: адрес OpenAI и заголовок с ключом есть только в гпти_ТранспортOpenAI" \
+  '"api\.openai\.com"|Authorization|Bearer' \
+  '/CommonModules/гпти_ТранспортOpenAI/' "$GEM"
+
+only "отчёт: безопасное хранилище читают только гпти_Настройки и гпти_OpenAI" \
+  'ПрочитатьДанныеИзБезопасногоХранилища' \
+  '/CommonModules/(гпти_Настройки|гпти_OpenAI)/' "$GEM"
+
+only "отчёт: безопасное хранилище пишет и стирает только гпти_Настройки" \
+  'ЗаписатьДанныеВБезопасноеХранилище|УдалитьДанныеИзБезопасногоХранилища|УстановитьДанныеВБезопасноеХранилище' \
+  '/CommonModules/гпти_Настройки/' "$GEM"
+
+only "отчёт: формы не вызывают гпти_OpenAI" \
+  'гпти_OpenAI\.' \
+  '/CommonModules/' "$GEM"
+
+only "отчёт: запрос к OpenAI (гпти_OpenAI.Вызвать) делают только гпти_Настройки и гпти_ПроверкаПачек" \
+  'гпти_OpenAI\.Вызвать' \
+  '/CommonModules/(гпти_Настройки|гпти_ПроверкаПачек)/' "$GEM"
+
+only "отчёт: гпти_Настройки из форм вызывает только форма настроек" \
+  'гпти_Настройки\.' \
+  '/CommonModules/|/CommonForms/гпти_Настройки/' "$GEM"
+
+BAD="$(grep -rnE --include='*.bsl' '^[[:space:]]*Функция[[:space:]]+([^ (]*КлючOpenAI[^ (]*|КлючИзХранилища)[[:space:]]*\(.*\)[[:space:]]*Экспорт' "$GEM" || true)"
+if [ -n "$BAD" ]; then
+  echo "НАРУШЕНИЕ: отчёт: экспортная функция отдаёт ключ OpenAI"
+  echo "$BAD" | cut -d: -f1,2 | sed 's/^/  /'
+  FAILED=1
+else
+  echo "ОК: отчёт: экспортных функций, отдающих ключ OpenAI, нет"
+fi
+
+# Ключ_НеИзНастроекОкнаБ24 writes a key of the window owner in a rolled-back transaction to check that the report
+# never reads it.
+only "отчёт: в тестах хранилище трогают только известные модули" \
+  'БезопасногоХранилища|БезопасноеХранилище' \
+  '/CommonModules/(гптиТест_Настройки|гптиТест_OpenAI|гптиТест_ПроверкаУтечки)/' "$GEM_TESTS"
 
 if [ "$FAILED" -eq 0 ]; then
   echo "ИТОГ: ПРОЙДЕНО"

@@ -1,0 +1,276 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.16">
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>ГЕМ. Проверка табеля с ИИ</v8:content>
+		</v8:item>
+	</Title>
+	<AutoTitle>false</AutoTitle>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+		<ChildItems>
+			<Button name="КнопкаПроверить" id="1">
+				<Type>CommandBarButton</Type>
+				<DefaultButton>true</DefaultButton>
+				<CommandName>Form.Command.Проверить</CommandName>
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Проверить</v8:content>
+					</v8:item>
+				</Title>
+				<ExtendedTooltip name="КнопкаПроверитьРасширеннаяПодсказка" id="2"/>
+			</Button>
+			<Button name="КнопкаОстановить" id="3">
+				<Type>CommandBarButton</Type>
+				<Visible>false</Visible>
+				<CommandName>Form.Command.Остановить</CommandName>
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Остановить</v8:content>
+					</v8:item>
+				</Title>
+				<ExtendedTooltip name="КнопкаОстановитьРасширеннаяПодсказка" id="4"/>
+			</Button>
+			<Button name="КнопкаПечать" id="5">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Item.ТаблицаОтчета.StandardCommand.Print</CommandName>
+				<ExtendedTooltip name="КнопкаПечатьРасширеннаяПодсказка" id="6"/>
+			</Button>
+			<Button name="КнопкаПредварительныйПросмотр" id="7">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Item.ТаблицаОтчета.StandardCommand.Preview</CommandName>
+				<ExtendedTooltip name="КнопкаПредварительныйПросмотрРасширеннаяПодсказка" id="8"/>
+			</Button>
+			<Button name="КнопкаПроверитьЗаново" id="9">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ПроверитьЗаново</CommandName>
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Проверить заново</v8:content>
+					</v8:item>
+				</Title>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="КнопкаПроверитьЗановоРасширеннаяПодсказка" id="10"/>
+			</Button>
+			<Button name="КнопкаПараметрыСтраницы" id="11">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Item.ТаблицаОтчета.StandardCommand.PageSetup</CommandName>
+				<LocationInCommandBar>InAdditionalSubmenu</LocationInCommandBar>
+				<ExtendedTooltip name="КнопкаПараметрыСтраницыРасширеннаяПодсказка" id="12"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+		<Event name="BeforeClose">ПередЗакрытием</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаОтборы" id="13">
+			<Representation>None</Representation>
+			<ExtendedTooltip name="ГруппаОтборыРасширеннаяПодсказка" id="14"/>
+			<ChildItems>
+				<InputField name="Период" id="15">
+					<DataPath>Период</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Период</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ПериодКонтекстноеМеню" id="16"/>
+					<ExtendedTooltip name="ПериодРасширеннаяПодсказка" id="17"/>
+				</InputField>
+				<InputField name="Сотрудник" id="18">
+					<DataPath>Сотрудник</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сотрудник</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="СотрудникКонтекстноеМеню" id="19"/>
+					<ExtendedTooltip name="СотрудникРасширеннаяПодсказка" id="20"/>
+				</InputField>
+				<InputField name="Контрагент" id="21">
+					<DataPath>Контрагент</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Контрагент</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="КонтрагентКонтекстноеМеню" id="22"/>
+					<ExtendedTooltip name="КонтрагентРасширеннаяПодсказка" id="23"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<CheckBoxField name="ТолькоЗамечания" id="24">
+			<DataPath>ТолькоЗамечания</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Только строки с замечаниями</v8:content>
+				</v8:item>
+			</Title>
+			<TitleLocation>Right</TitleLocation>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="ТолькоЗамечанияКонтекстноеМеню" id="25"/>
+			<ExtendedTooltip name="ТолькоЗамечанияРасширеннаяПодсказка" id="26"/>
+			<Events>
+				<Event name="OnChange">ТолькоЗамечанияПриИзменении</Event>
+			</Events>
+		</CheckBoxField>
+		<LabelDecoration name="НадписьПрогресса" id="27">
+			<Visible>false</Visible>
+			<AutoMaxWidth>false</AutoMaxWidth>
+			<Title formatted="false">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Проверка табеля с ИИ…</v8:content>
+				</v8:item>
+			</Title>
+			<ContextMenu name="НадписьПрогрессаКонтекстноеМеню" id="28"/>
+			<ExtendedTooltip name="НадписьПрогрессаРасширеннаяПодсказка" id="29"/>
+		</LabelDecoration>
+		<SpreadSheetDocumentField name="ТаблицаОтчета" id="30">
+			<DataPath>ТаблицаОтчета</DataPath>
+			<TitleLocation>None</TitleLocation>
+			<ShowGrid>false</ShowGrid>
+			<ShowHeaders>false</ShowHeaders>
+			<Protection>true</Protection>
+			<Edit>false</Edit>
+			<Output>Enable</Output>
+			<ContextMenu name="ТаблицаОтчетаКонтекстноеМеню" id="31"/>
+			<ExtendedTooltip name="ТаблицаОтчетаРасширеннаяПодсказка" id="32"/>
+			<Events>
+				<Event name="DetailProcessing">ТаблицаОтчетаОбработкаРасшифровки</Event>
+			</Events>
+		</SpreadSheetDocumentField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="33">
+			<Type>
+				<v8:Type>cfg:ReportObject.гпти_ПроверкаТабеляИИ</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="Период" id="34">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Период</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:StandardPeriod</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="Сотрудник" id="35">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сотрудник</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.ФизическиеЛица</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="Контрагент" id="36">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Контрагент</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.Контрагенты</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ТолькоЗамечания" id="37">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Только замечания</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ТаблицаОтчета" id="38">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Таблица отчета</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type xmlns:mxl="http://v8.1c.ru/8.2/data/spreadsheet">mxl:SpreadsheetDocument</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="АдресСостояния" id="39">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Адрес состояния</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="АдресДанных" id="40">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Адрес данных</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="Проверить" id="41">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Проверить</v8:content>
+				</v8:item>
+			</Title>
+			<Action>Проверить</Action>
+		</Command>
+		<Command name="ПроверитьЗаново" id="42">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Проверить заново</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ПроверитьЗаново</Action>
+		</Command>
+		<Command name="Остановить" id="43">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Остановить</v8:content>
+				</v8:item>
+			</Title>
+			<Action>Остановить</Action>
+		</Command>
+	</Commands>
+</Form>

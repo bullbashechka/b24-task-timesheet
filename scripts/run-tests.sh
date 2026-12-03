@@ -1,5 +1,6 @@
 #!/bin/bash
-# Runs the YAxUnit tests of the extension Б24ТабельИзЗадачиТесты in the local base.
+# Runs the YAxUnit tests of the test extensions Б24ТабельИзЗадачиТесты and ГЕМПроверкаТабеляИИТесты in the local base.
+# TEST_EXTENSIONS="ГЕМПроверкаТабеляИИТесты" runs only the listed test extensions (comma-separated).
 # Exit codes: 0 — all green, 1 — failures, 2 — the environment is not ready (no result file).
 # Base path, user and platform come from .v8-project.json (the first base in "databases").
 # Works on macOS and on Windows (Git Bash): the platform is started by scripts/v8run.py.
@@ -8,7 +9,7 @@
 set -u
 . "$(dirname "$0")/common.sh"
 REGISTRY="$ROOT/.v8-project.json"
-TEST_EXTENSION="Б24ТабельИзЗадачиТесты"
+TEST_EXTENSIONS="${TEST_EXTENSIONS:-Б24ТабельИзЗадачиТесты,ГЕМПроверкаТабеляИИТесты}"
 TIMEOUT_SECONDS="${TIMEOUT_SECONDS:-600}"
 
 if [ ! -f "$REGISTRY" ]; then
@@ -34,11 +35,12 @@ rm -f "$OUT/exit-code.txt" "$OUT/junit.xml" "$OUT/yaxunit.log" "$OUT/1c.log"
 # run before a commit is without it.
 MODULES='[]'
 if [ -n "${TEST_MODULES:-}" ]; then MODULES="$(printf '%s' "$TEST_MODULES" | jq -R 'split(",")')"; fi
-jq -n --arg ext "$TEST_EXTENSION" --argjson modules "$MODULES" \
+EXTENSIONS="$(printf '%s' "$TEST_EXTENSIONS" | jq -R 'split(",")')"
+jq -n --argjson exts "$EXTENSIONS" --argjson modules "$MODULES" \
   --arg report "$(native_path "$OUT/junit.xml")" \
   --arg code "$(native_path "$OUT/exit-code.txt")" \
   --arg log "$(native_path "$OUT/yaxunit.log")" \
-  '{filter: ({extensions: [$ext]} + (if ($modules | length) > 0 then {modules: $modules} else {} end)),
+  '{filter: ({extensions: $exts} + (if ($modules | length) > 0 then {modules: $modules} else {} end)),
     reportFormat: "jUnit", reportPath: $report, exitCode: $code,
     showReport: false, closeAfterTests: true, logging: {enable: true, file: $log, level: "debug"}}' \
   > "$OUT/yaxunit.json"
@@ -75,6 +77,33 @@ fi
 if [ "$TESTS" = "0" ]; then
   echo "RED: не выполнено ни одного теста."
   exit 1
+fi
+
+# A full run must execute tests of every listed extension: a whole extension that failed to load would otherwise
+# pass unnoticed behind the tests of the other one. Tests are counted by the module prefix of the extension.
+if [ -z "${TEST_MODULES:-}" ]; then
+  EMPTY=""
+  IFS=',' read -r -a EXT_LIST <<< "$TEST_EXTENSIONS"
+  for EXT in "${EXT_LIST[@]}"; do
+    case "$EXT" in
+      Б24ТабельИзЗадачиТесты) PREFIX="б24тТест_" ;;
+      ГЕМПроверкаТабеляИИТесты) PREFIX="гптиТест_" ;;
+      *) PREFIX="" ;;
+    esac
+    COUNT=0
+    if [ -n "$PREFIX" ]; then
+      # Python, not grep: grep miscounts the Cyrillic prefixes of this file on Windows.
+      COUNT="$("$PY" -c 'import sys, xml.etree.ElementTree as ET
+print(sum(1 for t in ET.parse(sys.argv[1]).iter("testcase") if t.get("classname", "").startswith(sys.argv[2])))' \
+        "$(native_path "$OUT/junit.xml")" "$PREFIX" | tr -d '\r')"
+    fi
+    echo "  $EXT: $COUNT"
+    if [ "$COUNT" = "0" ]; then EMPTY="$EMPTY $EXT"; fi
+  done
+  if [ -n "$EMPTY" ]; then
+    for EXT in $EMPTY; do echo "RED: не выполнено ни одного теста расширения $EXT"; done
+    exit 1
+  fi
 fi
 
 if [ "$CODE" = "0" ]; then
