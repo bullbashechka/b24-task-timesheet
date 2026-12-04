@@ -141,7 +141,7 @@
 			<TitleLocation>None</TitleLocation>
 			<ShowGrid>false</ShowGrid>
 			<ShowHeaders>false</ShowHeaders>
-			<Protection>true</Protection>
+			<Protection>false</Protection>
 			<Edit>false</Edit>
 			<Output>Enable</Output>
 			<ContextMenu name="ТаблицаОтчетаКонтекстноеМеню" id="31"/>
